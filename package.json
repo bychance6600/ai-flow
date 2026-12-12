@@ -1,0 +1,27 @@
+{
+  "name": "ai-flow",
+  "version": "0.1.0",
+  "description": "S0–S7: human decides twice, AI does the rest — cards, gates, external review, release ledger.",
+  "type": "module",
+  "bin": {
+    "flow": "./bin/flow.mjs"
+  },
+  "exports": {
+    ".": "./lib/state.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "templates",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

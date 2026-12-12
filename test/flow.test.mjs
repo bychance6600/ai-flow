@@ -1,0 +1,45 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { initFlow, newCard, readState, setStatus, statusRows } from '../lib/state.mjs'
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ai-flow-'))
+
+test('init 生成 .flow 结构与状态文件', () => {
+  const root = tmp()
+  initFlow(root)
+  for (const p of ['config.json', 'state.json', 'ledger.jsonl', 'cards', 'reviews', 'batches']) {
+    assert.ok(fs.existsSync(path.join(root, '.flow', p)), p)
+  }
+  assert.deepEqual(readState(root).cards, {})
+})
+
+test('new 建卡：五要素模板 + 状态登记 + 台账', () => {
+  const root = tmp()
+  initFlow(root)
+  newCard(root, { id: 'core-001', title: '修复登录', level: 'L2' })
+  const card = fs.readFileSync(path.join(root, '.flow', 'cards', 'core-001.md'), 'utf8')
+  for (const s of ['core-001', '修复登录', 'L2', '改哪些文件', '怎么验收', '禁止事项', '审查看哪里']) assert.ok(card.includes(s), s)
+  assert.equal(readState(root).cards['core-001'].status, '草案')
+  const ledger = fs.readFileSync(path.join(root, '.flow', 'ledger.jsonl'), 'utf8').trim().split('\n')
+  assert.equal(ledger.length, 1)
+})
+
+test('卡号/等级校验；重复卡号拒绝', () => {
+  const root = tmp()
+  initFlow(root)
+  assert.throws(() => newCard(root, { id: 'bad', title: 'x' }), /卡号/)
+  assert.throws(() => newCard(root, { id: 'core-001', title: 'x', level: 'L9' }), /等级/)
+  newCard(root, { id: 'core-001', title: 'x' })
+  assert.throws(() => newCard(root, { id: 'core-001', title: 'y' }), /已存在/)
+})
+
+test('setStatus / statusRows', () => {
+  const root = tmp()
+  initFlow(root)
+  newCard(root, { id: 'core-001', title: 'x' })
+  setStatus(root, 'core-001', '实现中')
+  assert.equal(statusRows(root).find((r) => r.id === 'core-001').status, '实现中')
+})
