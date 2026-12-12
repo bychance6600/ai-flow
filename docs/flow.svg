@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="220" viewBox="0 0 1180 220" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="1180" height="220" fill="#ffffff"/>
+  <text x="40" y="44" font-size="20" font-weight="600" fill="#111">S0–S7：人只出现两次</text>
+  <text x="40" y="70" font-size="13" fill="#666">卡片即契约 · 门禁即证据 · 审查跨厂商 · BLOCK 必须可复跑</text>
+
+  <!-- nodes -->
+  <g>
+    <g transform="translate(40,110)">
+      <rect width="120" height="64" rx="10" fill="#eef4ff" stroke="#3b6fd8"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">S0 立项</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#555">拍板</text>
+    </g>
+    <g transform="translate(180,110)">
+      <rect width="120" height="64" rx="10" fill="#f5f7fa" stroke="#c9d2e0"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#333">S1 拟卡</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#777">五要素</text>
+    </g>
+    <g transform="translate(320,110)">
+      <rect width="120" height="64" rx="10" fill="#f5f7fa" stroke="#c9d2e0"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#333">S2 实现</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#777">独立 worktree</text>
+    </g>
+    <g transform="translate(460,110)">
+      <rect width="120" height="64" rx="10" fill="#eaf7ee" stroke="#2f9e5f"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#1a7f37">S3 门禁</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#4a7a5a">四项全绿</text>
+    </g>
+    <g transform="translate(600,110)">
+      <rect width="120" height="64" rx="10" fill="#fff7e0" stroke="#d9a400"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#8a6d00">S4 审查</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#7a6a30">跨厂商 · 票</text>
+    </g>
+    <g transform="translate(740,110)">
+      <rect width="120" height="64" rx="10" fill="#eef4ff" stroke="#3b6fd8"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">S5 合并</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#555">放行 · 回滚点</text>
+    </g>
+    <g transform="translate(880,110)">
+      <rect width="120" height="64" rx="10" fill="#f5f7fa" stroke="#c9d2e0"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#333">S6 真机</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#777">条件触发</text>
+    </g>
+    <g transform="translate(1020,110)">
+      <rect width="120" height="64" rx="10" fill="#eef4ff" stroke="#3b6fd8"/>
+      <text x="60" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#1d4ed8">S7 发版</text>
+      <text x="60" y="48" text-anchor="middle" font-size="11" fill="#555">点头</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa7b8"/>
+    </marker>
+  </defs>
+  <g stroke="#9aa7b8" stroke-width="1.5" fill="none">
+    <line x1="160" y1="142" x2="180" y2="142" marker-end="url(#a)"/>
+    <line x1="300" y1="142" x2="320" y2="142" marker-end="url(#a)"/>
+    <line x1="440" y1="142" x2="460" y2="142" marker-end="url(#a)"/>
+    <line x1="580" y1="142" x2="600" y2="142" marker-end="url(#a)"/>
+    <line x1="720" y1="142" x2="740" y2="142" marker-end="url(#a)"/>
+    <line x1="860" y1="142" x2="880" y2="142" marker-end="url(#a)"/>
+    <line x1="1000" y1="142" x2="1020" y2="142" marker-end="url(#a)"/>
+  </g>
+
+  <!-- human marks -->
+  <g fill="#1d4ed8">
+    <circle cx="100" cy="100" r="4"/>
+    <circle cx="800" cy="100" r="4"/>
+  </g>
+  <text x="40" y="196" font-size="12" fill="#1d4ed8">★ 人①：拍板</text>
+  <text x="720" y="196" font-size="12" fill="#1d4ed8">★ 人②：放行</text>
+  <text x="1020" y="196" font-size="12" fill="#666">其余全自动</text>
+</svg>
