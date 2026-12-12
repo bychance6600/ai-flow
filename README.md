@@ -42,6 +42,14 @@ npx ai-flow merge core-001 --yes
 npx ai-flow status
 ```
 
+## 跑一遍 demo
+
+```bash
+node demo/run.mjs
+```
+
+会在临时目录里跑完一张卡：init → new → 实现 → gate → review → 票（人话）→ merge → status，全程打印。
+
 ## 和现有工具的差别
 
 | 工具 | 解决什么 | 不解决什么 |

@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import { initFlow, newCard, statusRows, readState, flowRoot } from '../lib/state.mjs'
 import { readConfig, runGate } from '../lib/gate.mjs'
 import { approve, checkMergeable, mergeCard } from '../lib/merge.mjs'
-import { buildPacket, writePacket, gateTicket, callReview } from '../lib/review.mjs'
+import { buildPacket, writePacket, gateTicket, callReview, renderTicket } from '../lib/review.mjs'
 
 const VERSION = '0.2.0'
 const args = process.argv.slice(2)
@@ -133,6 +133,7 @@ try {
     const { ticket, usage } = await callReview(packet, config)
     const g = gateTicket(ticket)
     fs.writeFileSync(path.join(flowRoot(root), 'reviews', id + '-r1.md'), ticket + '\n')
+    console.log('\n' + renderTicket(ticket) + '\n')
     console.log('票：B' + g.counts.BLOCK + ' N' + g.counts.NOTE + ' P' + g.counts.PASS + (usage.total_tokens ? '（' + usage.total_tokens + ' tokens）' : ''))
     for (const line of g.report) console.log('  ' + line)
     process.exit(g.ok ? 0 : 1)
