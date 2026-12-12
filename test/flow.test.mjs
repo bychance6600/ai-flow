@@ -65,3 +65,18 @@ test('默认配置齐全', () => {
   assert.equal(defaultConfig.commands.test, 'node --test')
   assert.equal(defaultConfig.review.keyEnv, 'AI_FLOW_KEY')
 })
+
+import { approve, checkMergeable } from '../lib/merge.mjs'
+
+test('approve 写放行记录；缺门禁时 merge 拒绝', () => {
+  const root = tmp()
+  initFlow(root)
+  newCard(root, { id: 'core-001', title: 'x', level: 'L3' })
+  const rec = approve(root, 'core-001', '主人')
+  assert.equal(rec.who, '主人')
+  assert.ok(fs.existsSync(path.join(root, '.flow', 'approvals', 'core-001.json')))
+  const c = checkMergeable(root, 'core-001')
+  assert.equal(c.ok, false)
+  assert.match(c.why, /门禁/)
+  assert.throws(() => approve(root, 'nope'), /没有这张卡/)
+})

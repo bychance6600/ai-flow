@@ -32,6 +32,12 @@ npx ai-flow gate core-001
 # 生成审查包；配好外部模型就自动出票
 npx ai-flow review core-001
 
+# L3 先放行
+npx ai-flow approve core-001 --who 我
+
+# 合并（默认 dry-run）
+npx ai-flow merge core-001 --yes
+
 # 看状态
 npx ai-flow status
 ```

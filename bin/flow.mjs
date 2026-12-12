@@ -4,6 +4,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { initFlow, newCard, statusRows, readState, flowRoot } from '../lib/state.mjs'
 import { readConfig, runGate } from '../lib/gate.mjs'
+import { approve, checkMergeable, mergeCard } from '../lib/merge.mjs'
 import { buildPacket, writePacket, gateTicket, callReview } from '../lib/review.mjs'
 
 const VERSION = '0.2.0'
@@ -21,6 +22,8 @@ const help = `ai-flow ${VERSION} —— 把「一个人拍板、AI 干活」做�
   flow status                                    看所有卡 + 门禁/审查状态
   flow gate <卡号> [--base main]                 跑门禁四项（测试/回放/零依赖/改动预算）
   flow review <卡号>                             生成审查包；配好 review 就自动出票
+  flow approve <卡号> [--who <人>]              L3 放行（写 .flow/approvals/）
+  flow merge <卡号> [--yes] [--target main]     合并（默认 dry-run，加 --yes 才真合并）
   flow help                                      这份说明
 
 配置：.flow/config.json
@@ -80,6 +83,24 @@ try {
       } catch { /* 没有票 */ }
       console.log([r.id, r.level, r.status, gate, review, r.title].join('\t'))
     }
+    process.exit(0)
+  }
+
+  if (cmd === 'approve') {
+    const id = args[1]
+    if (!id) { console.error('缺卡号：flow approve <卡号>'); process.exit(2) }
+    const rec = approve(root, id, flag('who', 'owner'))
+    console.log('已放行：' + id + '（' + rec.who + '）')
+    process.exit(0)
+  }
+
+  if (cmd === 'merge') {
+    const id = args[1]
+    if (!id) { console.error('缺卡号：flow merge <卡号>'); process.exit(2) }
+    const r = mergeCard(root, id, { yes: args.includes('--yes'), target: flag('target') || undefined })
+    if (!r.ok) { console.error('不能合并：' + r.why); process.exit(1) }
+    if (r.dryRun) { console.log('可以合并（dry-run）：' + r.source + ' → ' + r.target + '；加 --yes 执行'); process.exit(0) }
+    console.log('已合并：' + r.source + ' → ' + r.target + ' @ ' + r.sha + '（回滚点 ' + r.rollbackPoint + '）')
     process.exit(0)
   }
 
