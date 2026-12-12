@@ -80,3 +80,23 @@ test('approve 写放行记录；缺门禁时 merge 拒绝', () => {
   assert.match(c.why, /门禁/)
   assert.throws(() => approve(root, 'nope'), /没有这张卡/)
 })
+
+import { renderTicket } from '../lib/review.mjs'
+
+test('renderTicket：JSON 票渲染成人话（⛔/⚠/✅ + 位置/依据）', () => {
+  const t = renderTicket(JSON.stringify({
+    '卡号': 'core-001',
+    '结论': [
+      { '级别': 'BLOCK', '点': 'a.mjs:1', '依据': '越界', '复跑': 'node --test' },
+      { '级别': 'NOTE', '点': 'b.mjs:2', '依据': '措辞' },
+      { '级别': 'PASS', '点': 'c.mjs:3', '依据': 'ok' },
+    ],
+    '总判': 'BLOCK',
+  }))
+  assert.match(t, /卡号：core-001/)
+  assert.match(t, /⛔ BLOCK  a\.mjs:1/)
+  assert.match(t, /⚠ NOTE  b\.mjs:2/)
+  assert.match(t, /✅ PASS  c\.mjs:3/)
+  assert.match(t, /总判：BLOCK/)
+  assert.equal(renderTicket('不是 JSON'), '不是 JSON')
+})
