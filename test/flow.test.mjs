@@ -100,3 +100,16 @@ test('renderTicket：JSON 票渲染成人话（⛔/⚠/✅ + 位置/依据）', 
   assert.match(t, /总判：BLOCK/)
   assert.equal(renderTicket('不是 JSON'), '不是 JSON')
 })
+
+import { claimCard } from '../lib/state.mjs'
+
+test('claim：认领成功、重复认领他人被拒、卡文件负责人更新', () => {
+  const root = tmp()
+  initFlow(root)
+  newCard(root, { id: 'core-001', title: 'x' })
+  const c = claimCard(root, 'core-001', '兔子')
+  assert.equal(c.owner, '兔子')
+  assert.match(fs.readFileSync(path.join(root, '.flow', 'cards', 'core-001.md'), 'utf8'), /\| 负责人 \| 兔子 \|/)
+  assert.throws(() => claimCard(root, 'core-001', '主人'), /已被 兔子 认领/)
+  assert.equal(claimCard(root, 'core-001', '兔子').owner, '兔子')
+})

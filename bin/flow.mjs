@@ -2,7 +2,7 @@
 // ai-flow CLI —— 零依赖。命令：init / new / status / gate / review / help
 import path from 'node:path'
 import fs from 'node:fs'
-import { initFlow, newCard, statusRows, readState, flowRoot } from '../lib/state.mjs'
+import { initFlow, newCard, statusRows, readState, flowRoot, claimCard } from '../lib/state.mjs'
 import { readConfig, runGate } from '../lib/gate.mjs'
 import { approve, checkMergeable, mergeCard } from '../lib/merge.mjs'
 import { buildPacket, writePacket, gateTicket, callReview, renderTicket } from '../lib/review.mjs'
@@ -22,6 +22,7 @@ const help = `ai-flow ${VERSION} —— 把「一个人拍板、AI 干活」做�
   flow status                                    看所有卡 + 门禁/审查状态
   flow gate <卡号> [--base main]                 跑门禁四项（测试/回放/零依赖/改动预算）
   flow review <卡号>                             生成审查包；配好 review 就自动出票
+  flow claim <卡号> --who <人>                  认领一张卡（已被别人认领会拒绝）
   flow approve <卡号> [--who <人>]              L3 放行（写 .flow/approvals/）
   flow merge <卡号> [--yes] [--target main]     合并（默认 dry-run，加 --yes 才真合并）
   flow help                                      这份说明
@@ -69,7 +70,7 @@ try {
   if (cmd === 'status') {
     const rows = statusRows(root)
     if (!rows.length) { console.log('（还没有卡）'); process.exit(0) }
-    console.log('卡号\t等级\t状态\t门禁\t审查\t标题')
+    console.log('卡号\t等级\t状态\t负责人\t门禁\t审查\t标题')
     for (const r of rows) {
       let gate = '-'; let review = '-'
       try {
@@ -81,8 +82,16 @@ try {
         const g = gateTicket(t)
         review = 'B' + g.counts.BLOCK + ' N' + g.counts.NOTE + ' P' + g.counts.PASS
       } catch { /* 没有票 */ }
-      console.log([r.id, r.level, r.status, gate, review, r.title].join('\t'))
+      console.log([r.id, r.level, r.status, r.owner || '-', gate, review, r.title].join('\t'))
     }
+    process.exit(0)
+  }
+
+  if (cmd === 'claim') {
+    const id = args[1]
+    if (!id) { console.error('缺卡号：flow claim <卡号> --who <名字>'); process.exit(2) }
+    const c = claimCard(root, id, flag('who'))
+    console.log('已认领：' + id + '（' + c.owner + '）')
     process.exit(0)
   }
 

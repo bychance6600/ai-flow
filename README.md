@@ -42,6 +42,16 @@ npx ai-flow merge core-001 --yes
 npx ai-flow status
 ```
 
+## 协作者也能用
+
+```bash
+# 认领一张卡（已被别人认领会拒绝）
+npx ai-flow claim core-002 --who 兔子
+# 自己的分支上实现、跑门禁、提 PR；合并权在 owner
+```
+
+共用卡池、领卡去重、PR 制、审查自费——细节见 [docs/流程.md](docs/流程.md)「协作者」节。
+
 ## 跑一遍 demo
 
 ```bash
