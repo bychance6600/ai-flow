@@ -43,3 +43,25 @@ test('setStatus / statusRows', () => {
   setStatus(root, 'core-001', '实现中')
   assert.equal(statusRows(root).find((r) => r.id === 'core-001').status, '实现中')
 })
+
+import { gateTicket } from '../lib/review.mjs'
+import { defaultConfig } from '../lib/gate.mjs'
+
+test('票格式闸：PASS/NOTE 计数、BLOCK 无命令降级、空票不过', () => {
+  const ok = gateTicket('总判：PASS\n[BLOCK] x\n依据：没有命令')
+  assert.equal(ok.ok, true)
+  assert.equal(ok.counts.BLOCK, 1)
+  assert.equal(ok.downgrade, 1) // BLOCK 缺命令 → 降 NOTE
+
+  const good = gateTicket('[BLOCK] y\n执行：`node --test`\n[PASS] z')
+  assert.equal(good.counts.BLOCK, 1)
+  assert.equal(good.downgrade, 0)
+
+  assert.equal(gateTicket('').ok, false)
+})
+
+test('默认配置齐全', () => {
+  assert.equal(defaultConfig.diffBudget, 400)
+  assert.equal(defaultConfig.commands.test, 'node --test')
+  assert.equal(defaultConfig.review.keyEnv, 'AI_FLOW_KEY')
+})

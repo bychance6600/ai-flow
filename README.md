@@ -26,6 +26,12 @@ npx ai-flow init
 # 建一张卡
 npx ai-flow new core-001 --title "修复登录态过期不跳转" --level L2
 
+# 跑门禁（测试/回放/零依赖/改动预算）
+npx ai-flow gate core-001
+
+# 生成审查包；配好外部模型就自动出票
+npx ai-flow review core-001
+
 # 看状态
 npx ai-flow status
 ```
