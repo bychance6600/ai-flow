@@ -113,3 +113,11 @@ test('claim：认领成功、重复认领他人被拒、卡文件负责人更新
   assert.throws(() => claimCard(root, 'core-001', '主人'), /已被 兔子 认领/)
   assert.equal(claimCard(root, 'core-001', '兔子').owner, '兔子')
 })
+
+test('卡模板包含收尾三问', () => {
+  const root = tmp()
+  initFlow(root)
+  newCard(root, { id: 'core-001', title: 'x' })
+  const card = fs.readFileSync(path.join(root, '.flow', 'cards', 'core-001.md'), 'utf8')
+  for (const k of ['收尾三问', '回写：', '反向：', '引用点：']) assert.ok(card.includes(k), k)
+})
