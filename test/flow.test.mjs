@@ -94,9 +94,9 @@ test('renderTicket：JSON 票渲染成人话（⛔/⚠/✅ + 位置/依据）', 
     '总判': 'BLOCK',
   }))
   assert.match(t, /卡号：core-001/)
-  assert.match(t, /⛔ BLOCK  a\.mjs:1/)
-  assert.match(t, /⚠ NOTE  b\.mjs:2/)
-  assert.match(t, /✅ PASS  c\.mjs:3/)
+  assert.match(t, /[BLOCK]  a\.mjs:1/)
+  assert.match(t, /[NOTE]  b\.mjs:2/)
+  assert.match(t, /[PASS]  c\.mjs:3/)
   assert.match(t, /总判：BLOCK/)
   assert.equal(renderTicket('不是 JSON'), '不是 JSON')
 })
